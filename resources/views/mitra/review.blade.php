@@ -70,9 +70,6 @@
                     <a href="{{ route('mitra.kelola') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="fas fa-home"></i> Kelola Kos
                     </a>
-                    <a href="{{ route('mitra.booking') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-                        <i class="far fa-calendar-check"></i> Reservasi Masuk
-                    </a>
                     <!-- Menu Aktif: REVIEW -->
                     <a href="{{ route('mitra.review') }}" class="px-5 py-2 bg-active-menu text-mitra-nav rounded-lg font-bold text-sm flex items-center gap-2 shadow-sm">
                         <i class="far fa-star"></i> Penilaian
@@ -109,107 +106,80 @@
             <!-- Total Review -->
             <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
                 <p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Total Penilaian</p>
-                <h3 class="text-3xl font-extrabold text-gray-800">3</h3>
+                <h3 class="text-3xl font-extrabold text-gray-800">{{ $totalReviews }}</h3>
             </div>
             <!-- Rating Rata-rata -->
             <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
                 <p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Nilai Rata-rata</p>
                 <h3 class="text-3xl font-extrabold text-yellow-500 flex items-center gap-2">
-                    4.7 <i class="fas fa-star text-2xl"></i>
+                    {{ number_format($averageRating, 1) }} <i class="fas fa-star text-2xl"></i>
                 </h3>
             </div>
             <!-- Sudah Dibalas -->
             <div class="bg-white p-6 rounded-2xl border-l-4 border-status-ok shadow-sm">
                 <p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Sudah Dibalas</p>
-                <h3 class="text-3xl font-extrabold text-status-ok">1</h3>
+                <h3 class="text-3xl font-extrabold text-status-ok">{{ $reviews->whereNotNull('reply')->count() }}</h3>
             </div>
             <!-- Belum Dibalas -->
             <div class="bg-white p-6 rounded-2xl border-l-4 border-status-wait shadow-sm">
                 <p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Belum Dibalas</p>
-                <h3 class="text-3xl font-extrabold text-status-wait">2</h3>
+                <h3 class="text-3xl font-extrabold text-status-wait">{{ $reviews->whereNull('reply')->count() }}</h3>
             </div>
         </div>
 
         <!-- LIST REVIEW -->
         <div class="space-y-6">
-
-            <!-- REVIEW 1: Belum Dibalas -->
+            @forelse($reviews as $review)
             <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
                     <div class="flex items-center gap-3">
-                        <h3 class="text-lg font-bold text-gray-800">Kos Pak Herman</h3>
-                        <span class="bg-orange-100 text-orange-600 text-xs px-2.5 py-0.5 rounded-full font-bold">Belum Dibalas</span>
+                        <h3 class="text-lg font-bold text-gray-800">{{ $review->kos->name }}</h3>
+                        @if(!$review->reply)
+                            <span class="bg-orange-100 text-orange-600 text-xs px-2.5 py-0.5 rounded-full font-bold">Belum Dibalas</span>
+                        @endif
                     </div>
-                    <span class="text-xs text-gray-400">Andi Pratama • 15/11/2025</span>
+                    <span class="text-xs text-gray-400">{{ $review->user->name }} • {{ $review->created_at->format('d/m/Y') }}</span>
                 </div>
-                
+
                 <!-- Bintang -->
                 <div class="flex text-yellow-400 mb-3 text-sm">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    @for($i = 1; $i <= 5; $i++)
+                        @if($i <= $review->rating)
+                            <i class="fas fa-star"></i>
+                        @else
+                            <i class="far fa-star"></i>
+                        @endif
+                    @endfor
                 </div>
 
                 <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                    Kos yang sangat nyaman dan bersih! Pemilik sangat ramah dan responsif. Fasilitas lengkap sesuai deskripsi. Highly recommended!
+                    {{ $review->comment }}
                 </p>
 
+                @if($review->reply)
+                <!-- Kotak Balasan -->
+                <div class="bg-cyan-50 border-l-4 border-cyan-400 p-4 rounded-r-lg">
+                    <div class="flex items-center gap-2 mb-1 text-xs text-gray-500">
+                        <i class="far fa-comment"></i> Balasan Pemilik • {{ $review->replied_at ? $review->replied_at->format('d/m/Y') : $review->updated_at->format('d/m/Y') }}
+                    </div>
+                    <p class="text-sm text-gray-700 italic">
+                        "{{ $review->reply }}"
+                    </p>
+                </div>
+                @else
                 <!-- Tombol Balas (Full Width) -->
                 <button class="w-full bg-btn-reply text-white font-bold py-3 rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2">
                     <i class="far fa-comment-dots"></i> Balas Penilaian
                 </button>
+                @endif
             </div>
-
-            <!-- REVIEW 2: Sudah Dibalas -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
-                    <div class="flex items-center gap-3">
-                        <h3 class="text-lg font-bold text-gray-800">Kos Pak Herman</h3>
-                        <!-- Tidak ada badge 'Belum Dibalas' karena sudah dibalas -->
-                    </div>
-                    <span class="text-xs text-gray-400">Egi Bustomi • 10/11/2025</span>
-                </div>
-                
-                <div class="flex text-yellow-400 mb-3 text-sm">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                </div>
-
-                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                    Lokasi strategis, dekat dengan kampus dan tempat makan. WiFi kencang. Cuma AC nya agak kurang dingin.
-                </p>
-
-                <!-- Kotak Balasan -->
-                <div class="bg-cyan-50 border-l-4 border-cyan-400 p-4 rounded-r-lg">
-                    <div class="flex items-center gap-2 mb-1 text-xs text-gray-500">
-                        <i class="far fa-comment"></i> Balasan Pemilik • 11/11/2025
-                    </div>
-                    <p class="text-sm text-gray-700 italic">
-                        "Terima kasih atas penilaiannya! Untuk AC akan segera kami service. Jangan ragu untuk menghubungi kami jika ada kendala."
-                    </p>
-                </div>
+            @empty
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 text-center">
+                <i class="far fa-star text-gray-300 text-4xl mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Belum ada penilaian</h3>
+                <p class="text-gray-500">Penilaian dari pelanggan akan muncul di sini setelah mereka memberikan ulasan.</p>
             </div>
-
-            <!-- REVIEW 3: Belum Dibalas -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
-                    <div class="flex items-center gap-3">
-                        <h3 class="text-lg font-bold text-gray-800">Kos Pak Herman</h3>
-                        <span class="bg-orange-100 text-orange-600 text-xs px-2.5 py-0.5 rounded-full font-bold">Belum Dibalas</span>
-                    </div>
-                    <span class="text-xs text-gray-400">Tomi Jeri • 08/11/2025</span>
-                </div>
-                
-                <div class="flex text-yellow-400 mb-3 text-sm">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                </div>
-
-                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                    Pelayanan bagus, kamar luas dan bersih. Parkir aman. Worth it dengan harganya!
-                </p>
-
-                <button class="w-full bg-btn-reply text-white font-bold py-3 rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2">
-                    <i class="far fa-comment-dots"></i> Balas Penilaian
-                </button>
-            </div>
-
+            @endforelse
         </div>
 
     </main>

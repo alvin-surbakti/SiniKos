@@ -60,7 +60,7 @@
             <div class="form-group">
                 <label for="password">Kata Sandi</label>
                 <div class="input-with-icon">
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Minimal 6 karakter">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Minimal 8 karakter">
                     <span class="input-icon-left"><i class="fas fa-lock"></i></span>
                     <span class="input-icon-right"><i class="fas fa-eye"></i></span>
                 </div>

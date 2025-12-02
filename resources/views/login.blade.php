@@ -42,7 +42,7 @@
             <div class="form-group">
                 <label for="password">Sandi</label>
                 <div class="input-with-icon">
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan sandi">
                     <span class="input-icon-left"><i class="fas fa-lock"></i></span>
                     <span class="input-icon-right"><i class="fas fa-eye"></i></span>
                 </div>

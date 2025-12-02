@@ -87,9 +87,6 @@
                     <a href="{{ route('mitra.kelola') }}" class="px-5 py-2 bg-active-menu text-mitra-nav rounded-lg font-bold text-sm flex items-center gap-2 shadow-sm">
                         <i class="fas fa-home"></i> Kelola Kos
                     </a>
-                    <a href="booking" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-                        <i class="far fa-calendar-check"></i> Reservasi Masuk
-                    </a>
                     <a href="{{ route('mitra.review') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="far fa-star"></i> Penilaian
                     </a>
@@ -235,13 +232,41 @@
                     <input type="number" id="price" name="price" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal" required>
                 </div>
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700">Upload Gambar (Opsional)</label>
+                    <label class="block text-sm font-medium text-gray-700">Upload Gambar Utama (Opsional)</label>
                     <input type="file" id="image" name="image" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal" accept="image/*">
                     <p class="text-xs text-gray-500 mt-1">Atau masukkan URL gambar di bawah</p>
                 </div>
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700">URL Gambar (Opsional)</label>
+                    <label class="block text-sm font-medium text-gray-700">URL Gambar Utama (Opsional)</label>
                     <input type="text" id="image_url" name="image_url" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal" placeholder="images/kos_putra.jpg">
+                </div>
+
+                <!-- Photo Upload Fields -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Foto Detail Kos (Opsional)</label>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1">Foto 1 (Utama)</label>
+                            <input type="file" id="photo1" name="photo1" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal text-sm" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1">Foto 2 (Kamar)</label>
+                            <input type="file" id="photo2" name="photo2" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal text-sm" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1">Foto 3 (Kamar Mandi)</label>
+                            <input type="file" id="photo3" name="photo3" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal text-sm" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1">Foto 4 (Dapur/Parkir)</label>
+                            <input type="file" id="photo4" name="photo4" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal text-sm" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1">Foto 5 (Ruang Tamu/Lainnya)</label>
+                            <input type="file" id="photo5" name="photo5" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sinikos-teal focus:border-sinikos-teal text-sm" accept="image/*">
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Upload maksimal 5 foto detail kos. Foto akan ditampilkan di halaman detail kos.</p>
                 </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Status</label>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Kos;
+use App\Models\Review;
 use Illuminate\Support\Facades\Auth;
 
 class MitraController extends Controller
@@ -13,10 +14,12 @@ class MitraController extends Controller
         $user = Auth::user();
         $totalKos = Kos::where('user_id', Auth::id())->count();
         $totalBedrooms = Kos::where('user_id', Auth::id())->sum('total_bedrooms');
-        $bookingPending = 0; // Placeholder, bisa dikembangkan nanti
-        $averageRating = 4.7; // Placeholder, bisa dikembangkan nanti
 
-        return view('mitra.dashboard', compact('user', 'totalKos', 'totalBedrooms', 'bookingPending', 'averageRating'));
+        // Calculate average rating from reviews
+        $kosIds = Kos::where('user_id', Auth::id())->pluck('id');
+        $averageRating = Review::whereIn('kos_id', $kosIds)->avg('rating') ?? 0;
+
+        return view('mitra.dashboard', compact('user', 'totalKos', 'totalBedrooms', 'averageRating'));
     }
 
     public function kelola()
@@ -108,5 +111,21 @@ class MitraController extends Controller
         $kos->delete();
 
         return redirect()->route('mitra.kelola')->with('success', 'Kos berhasil dihapus!');
+    }
+
+
+
+    public function reviews()
+    {
+        $kosIds = Kos::where('user_id', Auth::id())->pluck('id');
+        $reviews = Review::whereIn('kos_id', $kosIds)
+            ->with(['kos', 'user'])
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $averageRating = $reviews->avg('rating') ?? 0;
+        $totalReviews = $reviews->count();
+
+        return view('mitra.review', compact('reviews', 'averageRating', 'totalReviews'));
     }
 }

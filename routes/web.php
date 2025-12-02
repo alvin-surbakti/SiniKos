@@ -93,11 +93,8 @@ Route::middleware(['auth'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // DETAIL KOS
-    Route::get('/detail', function () {
-        return view('detail');
-    })->name('detail');
-    Route::get('/kos/{id}', [PageController::class, 'show'])->name('kos.show');
+    // DETAIL KOS (moved outside auth for public access)
+    Route::post('/kos/{id}/review', [PageController::class, 'storeReview'])->name('kos.review.store');
 
     // PROFILE USER
     Route::get('/profile', function () {
@@ -105,6 +102,9 @@ Route::middleware(['auth'])->group(function () {
     })->name('user.profile');
     Route::get('/profile_mitra', [Controller::class, 'profile_mitra'])->name('profile_mitra');
 });
+
+// DETAIL KOS - PUBLIC ACCESS (moved outside auth middleware)
+Route::get('/kos/{id}', [PageController::class, 'show'])->name('kos.show');
 
 // =========================================================
 // 4. RUTE MITRA (GROUP DENGAN PREFIX 'mitra')
@@ -119,12 +119,7 @@ Route::middleware(['auth'])->prefix('mitra')->group(function () {
     Route::post('/kos', [MitraController::class, 'store'])->name('mitra.kos.store');
     Route::put('/kos/{kos}', [MitraController::class, 'update'])->name('mitra.kos.update');
     Route::delete('/kos/{kos}', [MitraController::class, 'destroy'])->name('mitra.kos.destroy');
-    Route::get('/booking', function () {
-        return view('mitra.booking');
-    })->name('mitra.booking');
-    Route::get('/review', function () {
-        return view('mitra.review');
-    })->name('mitra.review');
+    Route::get('/review', [MitraController::class, 'reviews'])->name('mitra.review');
     Route::get('/profile_mitra', function () {
         return view('mitra.profile_mitra');
     })->name('mitra.profile_mitra');

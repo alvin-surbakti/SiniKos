@@ -71,9 +71,6 @@
         $kosData->fasilitas[] = $kos->total_bathrooms . ' Kamar Mandi';
         $kosData->fasilitas[] = 'Listrik Termasuk';
 
-        // Replace $kos with $kosData for view usage
-        $kos = $kosData;
-
         // DATA TAMBAHAN UNTUK FITUR BARU (LOKASI & ULASAN)
         $lokasiTerdekat = [
             ['nama' => 'Terminal Bondowoso', 'jarak' => '3.84 km', 'icon' => 'fa-bus'],
@@ -82,19 +79,22 @@
             ['nama' => 'Kampus UNEJ', 'jarak' => '0.5 km', 'icon' => 'fa-graduation-cap'],
         ];
 
-        $ulasan = [
-            ['nama' => 'Andi Pratama', 'rating' => 5, 'tanggal' => '15 Januari 2024', 'text' => 'Kos nya bagus banget! Bersih, nyaman, dan pemiliknya ramah. Lokasi strategis dekat kampus. Highly recommended!'],
-            ['nama' => 'Erlangga', 'rating' => 4, 'tanggal' => '20 Januari 2024', 'text' => 'Tempatnya nyaman dan fasilitas lengkap. Cuma AC nya kadang kurang dingin. Overall good!'],
-            ['nama' => 'Tyok Prasmanan', 'rating' => 5, 'tanggal' => '5 Februari 2024', 'text' => 'Paling suka kamar mandinya yang bersih dan air panasnya lancar. Pemilik kos juga responsif.'],
-        ];
-        
-        // MENGGUNAKAN GAMBAR LOKAL DARI PUBLIC/IMAGES
-        // Pastikan file gambar sudah ada di folder public/images
-        $imgUtama = asset('images/kos_utama.jpg');
-        $img2 = asset('images/kamar_tidur.jpg');
-        $img3 = asset('images/kamar_mandi.jpg');
-        $img4 = asset('images/parkiran.jpg');
-        $img5 = asset('images/ruang_tamu.jpg');
+        // Replace $kos with $kosData for view usage
+        $kosData->id = $kos->id; // Preserve the ID for form actions
+        $kosData->photo1 = $kos->photo1 ?? null;
+        $kosData->photo2 = $kos->photo2 ?? null;
+        $kosData->photo3 = $kos->photo3 ?? null;
+        $kosData->photo4 = $kos->photo4 ?? null;
+        $kosData->photo5 = $kos->photo5 ?? null;
+        $kos = $kosData;
+
+        // MENGGUNAKAN GAMBAR DARI DATABASE
+        // Jika tidak ada foto di database, gunakan gambar default
+        $imgUtama = $kos->photo1 ? asset($kos->photo1) : asset('images/kos_utama.jpg');
+        $img2 = $kos->photo2 ? asset($kos->photo2) : asset('images/kamar_tidur.jpg');
+        $img3 = $kos->photo3 ? asset($kos->photo3) : asset('images/kamar_mandi.jpg');
+        $img4 = $kos->photo4 ? asset($kos->photo4) : asset('images/parkiran.jpg');
+        $img5 = $kos->photo5 ? asset($kos->photo5) : asset('images/ruang_tamu.jpg');
     @endphp
 
     <!-- NAVBAR -->
@@ -282,61 +282,90 @@
                 <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-2xl font-bold text-sinikos-dark">Rating & Ulasan</h2>
-                        <button class="bg-sinikos-dark text-white text-sm px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition">
-                            <i class="fas fa-pen mr-2"></i> Tulis Ulasan
-                        </button>
+                        @auth
+                            <button onclick="openReviewModal()" class="bg-sinikos-dark text-white text-sm px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition">
+                                <i class="fas fa-pen mr-2"></i> Tulis Ulasan
+                            </button>
+                        @else
+                            <a href="{{ route('login') }}" class="bg-sinikos-dark text-white text-sm px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition">
+                                <i class="fas fa-sign-in-alt mr-2"></i> Masuk untuk Ulasan
+                            </a>
+                        @endauth
                     </div>
+
+                    <!-- Success/Error Messages -->
+                    @if(session('success'))
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+                    @if(session('error'))
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+                            {{ session('error') }}
+                        </div>
+                    @endif
 
                     <!-- Ringkasan Rating -->
                     <div class="bg-blue-50/50 p-6 rounded-xl mb-8 flex items-center gap-6 flex-wrap">
                         <div class="text-center border-r border-gray-200 pr-6 mr-6">
-                            <div class="text-5xl font-extrabold text-sinikos-dark">4.7</div>
+                            <div class="text-5xl font-extrabold text-sinikos-dark">{{ number_format($averageRating, 1) }}</div>
                             <div class="text-yellow-400 text-sm my-1">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                @for($i = 1; $i <= 5; $i++)
+                                    @if($i <= floor($averageRating))
+                                        <i class="fas fa-star"></i>
+                                    @elseif($i - 0.5 <= $averageRating)
+                                        <i class="fas fa-star-half-alt"></i>
+                                    @else
+                                        <i class="far fa-star"></i>
+                                    @endif
+                                @endfor
                             </div>
-                            <div class="text-xs text-gray-500">(3 ulasan)</div>
+                            <div class="text-xs text-gray-500">({{ $totalReviews }} ulasan)</div>
                         </div>
                         <div class="flex-1 min-w-[200px] space-y-2">
-                            <!-- Bar 5 -->
+                            @for($i = 5; $i >= 1; $i--)
                             <div class="flex items-center gap-3 text-xs">
-                                <span class="w-3 text-gray-600 font-bold">5</span>
-                                <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width: 70%"></div></div>
+                                <span class="w-3 text-gray-600 font-bold">{{ $i }}</span>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-400 h-2 rounded-full" style="width: {{ $ratingDistribution[$i]['percentage'] }}%"></div>
+                                </div>
+                                <span class="text-gray-500 text-xs w-8">{{ $ratingDistribution[$i]['count'] }}</span>
                             </div>
-                            <!-- Bar 4 -->
-                            <div class="flex items-center gap-3 text-xs">
-                                <span class="w-3 text-gray-600 font-bold">4</span>
-                                <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width: 30%"></div></div>
-                            </div>
-                            <!-- Bar 3 dll -->
-                            <div class="flex items-center gap-3 text-xs"><span class="w-3 text-gray-600 font-bold">3</span><div class="w-full bg-gray-200 rounded-full h-2"></div></div>
+                            @endfor
                         </div>
                     </div>
 
                     <!-- Daftar Review -->
                     <div class="space-y-6">
-                        @foreach($ulasan as $review)
+                        @forelse($reviews as $review)
                         <div class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
                             <div class="flex justify-between items-start mb-2">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">
-                                        {{ substr($review['nama'], 0, 2) }}
+                                        {{ substr($review->user->name, 0, 2) }}
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-gray-800 text-sm">{{ $review['nama'] }}</h4>
+                                        <h4 class="font-bold text-gray-800 text-sm">{{ $review->user->name }}</h4>
                                         <div class="text-yellow-400 text-xs">
-                                            @for($i = 0; $i < $review['rating']; $i++)
-                                                <i class="fas fa-star"></i>
+                                            @for($i = 1; $i <= 5; $i++)
+                                                @if($i <= $review->rating)
+                                                    <i class="fas fa-star"></i>
+                                                @else
+                                                    <i class="far fa-star"></i>
+                                                @endif
                                             @endfor
                                         </div>
                                     </div>
                                 </div>
-                                <span class="text-xs text-gray-400">{{ $review['tanggal'] }}</span>
+                                <span class="text-xs text-gray-400">{{ $review->created_at->format('d F Y') }}</span>
                             </div>
                             <p class="text-gray-600 text-sm leading-relaxed pl-14">
-                                {{ $review['text'] }}
+                                {{ $review->comment }}
                             </p>
                         </div>
-                        @endforeach
+                        @empty
+                        <p class="text-gray-500 text-sm">Belum ada ulasan untuk kos ini.</p>
+                        @endforelse
                     </div>
                 </div>
 
@@ -394,7 +423,7 @@
 
     <!-- MODAL (Lightbox) dengan Navigasi Slide -->
     <div id="imageModal" class="fixed inset-0 z-[100] bg-black/95 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
-        
+
         <!-- Tombol Close (X) -->
         <button class="absolute top-6 right-6 text-white text-5xl hover:text-gray-300 transition z-50 focus:outline-none" onclick="closeModal()">
             &times;
@@ -404,7 +433,7 @@
         <button class="nav-btn absolute left-4 md:left-10 text-white text-4xl p-3 rounded-full z-50 focus:outline-none" onclick="prevImage()">
             <i class="fas fa-chevron-left"></i>
         </button>
-        
+
         <!-- Wadah Gambar -->
         <div class="relative max-w-5xl max-h-[85vh] w-full flex justify-center p-4">
             <img id="modalImage" src="" class="max-w-full max-h-[85vh] rounded-lg shadow-2xl object-contain transition-transform duration-300 scale-95">
@@ -418,6 +447,63 @@
         <!-- Indikator Halaman (Opsional) -->
         <div class="absolute bottom-6 text-white text-sm bg-black/50 px-4 py-1 rounded-full">
             <span id="currentIndex">1</span> / <span id="totalIndex">5</span>
+        </div>
+    </div>
+
+    <!-- MODAL REVIEW FORM -->
+    <div id="reviewModal" class="fixed inset-0 z-[110] bg-black/50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-sinikos-dark">Tulis Ulasan</h3>
+                    <button onclick="closeReviewModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form action="{{ route('kos.review.store', $kos->id ?? 0) }}" method="POST" id="reviewForm">
+                    @csrf
+
+                    <!-- Rating Selection -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Beri Rating</label>
+                        <div class="flex gap-2">
+                            @for($i = 1; $i <= 5; $i++)
+                            <input type="radio" id="rating-{{ $i }}" name="rating" value="{{ $i }}" class="hidden peer" required>
+                            <label for="rating-{{ $i }}" class="cursor-pointer text-2xl text-gray-300 hover:text-yellow-400 peer-checked:text-yellow-400 transition">
+                                <i class="far fa-star"></i>
+                            </label>
+                            @endfor
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Pilih rating dari 1 sampai 5 bintang</p>
+                    </div>
+
+                    <!-- Comment -->
+                    <div class="mb-6">
+                        <label for="comment" class="block text-sm font-semibold text-gray-700 mb-2">Ulasan Anda</label>
+                        <textarea
+                            name="comment"
+                            id="comment"
+                            rows="4"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sinikos-teal focus:border-transparent resize-none"
+                            placeholder="Bagikan pengalaman Anda tentang kos ini..."
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Maksimal 1000 karakter</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex gap-3">
+                        <button type="button" onclick="closeReviewModal()" class="flex-1 bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-300 transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="flex-1 bg-sinikos-dark text-white font-semibold py-3 rounded-xl hover:bg-opacity-90 transition">
+                            <i class="fas fa-paper-plane mr-2"></i> Kirim Ulasan
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -506,6 +592,47 @@
                 if (event.key === "Escape") closeModal();
                 if (event.key === "ArrowRight") nextImage();
                 if (event.key === "ArrowLeft") prevImage();
+            }
+        });
+
+        // Review Modal Functions
+        function openReviewModal() {
+            const modal = document.getElementById('reviewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            const modal = document.getElementById('reviewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Star Rating Interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('input[name="rating"]');
+            stars.forEach((star, index) => {
+                star.addEventListener('change', function() {
+                    // Update visual feedback for stars
+                    const labels = document.querySelectorAll('label[for^="rating-"]');
+                    labels.forEach((label, labelIndex) => {
+                        const icon = label.querySelector('i');
+                        if (labelIndex <= index) {
+                            icon.className = 'fas fa-star';
+                        } else {
+                            icon.className = 'far fa-star';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('reviewModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeReviewModal();
             }
         });
     </script>

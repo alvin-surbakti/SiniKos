@@ -72,13 +72,9 @@
                     <a href="{{ route('mitra.kelola') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="fas fa-home"></i> Kelola Kos
                     </a>
-                    <a href="booking" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-                        <i class="far fa-calendar-check"></i> Reservasi Masuk
-                    </a>
                     <a href="{{ route('mitra.review') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="far fa-star"></i> Penilaian
                     </a>
-                    
                 </div>
 
                 <!-- User & Logout -->
@@ -113,7 +109,6 @@
                 $stats = [
                     ['icon' => 'fa-store', 'label' => 'Total Kos', 'val' => $totalKos, 'color' => 'icon-color-1', 'bg' => 'bg-blue-50'],
                     ['icon' => 'fa-users', 'label' => 'Total Kamar', 'val' => $totalBedrooms, 'color' => 'icon-color-2', 'bg' => 'bg-green-50'],
-                    ['icon' => 'fa-calendar-alt', 'label' => 'Booking Pending', 'val' => $bookingPending, 'color' => 'icon-color-3', 'bg' => 'bg-orange-50'],
                     ['icon' => 'fa-star', 'label' => 'Rating Rata-rata', 'val' => $averageRating > 0 ? number_format($averageRating, 1) : '-', 'color' => 'icon-color-4', 'bg' => 'bg-yellow-50'],
                 ];
             ?>
@@ -133,8 +128,8 @@
 
         <!-- AKSI CEPAT -->
         <h3 class="text-xl font-bold text-gray-700 mb-5">Aksi Cepat</h3>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
-            
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
             {{-- Action 1: Tambah Kos Baru (Link ke Kelola Kos) --}}
             <a href="{{ route('mitra.kelola') }}" class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer group">
                 <div class="h-16 bg-btn-add rounded-xl flex items-center justify-center text-white text-2xl mb-4 group-hover:scale-[1.02] transition">
@@ -153,17 +148,8 @@
                 <p class="text-xs text-gray-500">Atur dan pembaruan data kos Anda</p>
             </a>
 
-            {{-- Action 3: Lihat Booking --}}
-            <a href="#" class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer group">
-                <div class="h-16 bg-btn-book rounded-xl flex items-center justify-center text-white text-2xl mb-4 group-hover:scale-[1.02] transition">
-                    <i class="far fa-calendar-check"></i>
-                </div>
-                <h4 class="font-bold text-gray-800 mb-1">Lihat Reservasi</h4>
-                <p class="text-xs text-gray-500">Cek reservasi yang masuk</p>
-            </a>
-
-            {{-- Action 4: Kelola Penilaian --}}
-            <a href="#" class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer group">
+            {{-- Action 3: Kelola Penilaian --}}
+            <a href="{{ route('mitra.review') }}" class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer group">
                 <div class="h-16 bg-btn-review rounded-xl flex items-center justify-center text-white text-2xl mb-4 group-hover:scale-[1.02] transition">
                     <i class="far fa-star"></i>
                 </div>

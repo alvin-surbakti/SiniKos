@@ -4,11 +4,16 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use App\Models\User;
 
 class KosTableSeeder extends Seeder
 {
     public function run(): void
     {
+        // Get the mitra user ID
+        $mitraUser = User::where('email', 'mitra@sinikos.com')->first();
+        $mitraUserId = $mitraUser ? $mitraUser->id : 1; // fallback to 1 if not found
+
         $kosData = [
             [
                 'name' => 'Kos Putra Fahri',
@@ -20,7 +25,7 @@ class KosTableSeeder extends Seeder
                 'has_laundry' => false,
                 'total_bedrooms' => 5,
                 'total_bathrooms' => 2,
-                'user_id' => 2,
+                'user_id' => $mitraUserId,
                 'created_at' => now(), 'updated_at' => now()
             ],
             [
@@ -33,7 +38,7 @@ class KosTableSeeder extends Seeder
                 'has_laundry' => true,
                 'total_bedrooms' => 4,
                 'total_bathrooms' => 1,
-                'user_id' => 2,
+                'user_id' => $mitraUserId,
                 'created_at' => now(), 'updated_at' => now()
             ],
             [
@@ -46,7 +51,7 @@ class KosTableSeeder extends Seeder
                 'has_laundry' => false,
                 'total_bedrooms' => 3,
                 'total_bathrooms' => 2,
-                'user_id' => 2,
+                'user_id' => $mitraUserId,
                 'created_at' => now(), 'updated_at' => now()
             ],
             [
@@ -59,7 +64,7 @@ class KosTableSeeder extends Seeder
                 'has_laundry' => true,
                 'total_bedrooms' => 4,
                 'total_bathrooms' => 2,
-                'user_id' => 1,
+                'user_id' => $mitraUserId,
                 'created_at' => now(), 'updated_at' => now()
             ],
         ];

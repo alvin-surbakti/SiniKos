@@ -47,9 +47,6 @@
                     <a href="{{ route('mitra.kelola') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="fas fa-home"></i> Kelola Kos
                     </a>
-                    <a href="booking" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-                        <i class="far fa-calendar-check"></i> Reservasi Masuk
-                    </a>
                     <a href="{{ route('mitra.review') }}" class="px-5 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg text-sm font-medium flex items-center gap-2 transition">
                         <i class="far fa-star"></i> Penilaian
                     </a>

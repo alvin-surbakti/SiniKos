@@ -46,16 +46,50 @@
 
     <!-- Navbar -->
     <nav class="bg-sinikos-dark shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
-            <!-- Logo -->
-            <a href="{{ route('beranda') }}" class="text-3xl font-extrabold text-white tracking-wide">SiniKos</a>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{{ route('beranda') }}">
+                        <img src="{{ asset('images/logo.png') }}" alt="SiniKos Logo" class="h-12 w-auto">
+                    </a>
+                </div>
 
-            <!-- Menu Links -->
-            <div class="hidden md:flex space-x-12">
-                <a href="{{ route('beranda') }}" class="text-gray-300 hover:text-white text-base font-medium transition">Beranda</a>
-                <a href="{{ route('cari_kos') }}" class="text-gray-300 hover:text-white text-base font-medium transition">Cari Kos</a>
-                <a href="{{ route('about') }}" class="text-white font-bold text-base border-b-2 border-white pb-1">Tentang Kami</a>
-            </div>
+                <!-- Menu -->
+                <div class="hidden md:flex space-x-12">
+                    <!-- Link Beranda -->
+                    <a href="{{ route('beranda') }}" class="flex items-center text-gray-300 hover:text-white text-base font-medium transition">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </a>
+                    <!-- Link Cari Kos -->
+                    <a href="{{ route('cari_kos') }}" class="flex items-center text-gray-300 hover:text-white text-base font-medium transition">
+                        <i class="fas fa-search mr-2"></i>Cari Kos
+                    </a>
+                    <!-- Link Tentang Kami -->
+                    <a href="{{ route('about') }}" class="flex items-center text-white font-bold text-base border-b-2 border-white pb-1">
+                        <i class="fas fa-info-circle mr-2"></i>Tentang Kami
+                    </a>
+                </div>
+
+                <!-- User Authentication -->
+                <div class="flex items-center space-x-4">
+                    @guest
+                        <a href="{{ route('login') }}" class="bg-white text-sinikos-dark px-6 py-2 rounded-lg text-sm font-bold hover:bg-gray-100 transition shadow-sm">Masuk</a>
+                        <a href="{{ route('register') }}" class="bg-sinikos-btn text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-opacity-90 transition shadow-sm border border-gray-600">Daftar</a>
+                    @endguest
+
+                    @auth
+                        <span class="text-white font-medium mr-4">Halo, {{ Auth::user()->name }}</span>
+                        <a href="{{ route('user.profile') }}" class="flex items-center text-white px-4 py-2 rounded-lg font-medium bg-sinikos-teal hover:bg-opacity-90 transition mr-2">
+                            <i class="fas fa-user-circle mr-2"></i> Profil
+                        </a>
+                        <form action="{{ route('logout') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-red-600 transition">Keluar</button>
+                        </form>
+                    @endauth
+                </div>
+        </nav>
     </nav>
 
     <!-- HERO ABOUT -->

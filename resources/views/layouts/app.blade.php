@@ -64,17 +64,25 @@
             <div class="flex justify-between h-20 items-center">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="{{ route('beranda') }}" class="text-3xl font-extrabold text-white tracking-wide">SiniKos</a>
+                    <a href="{{ route('beranda') }}">
+                        <img src="{{ asset('images/logo.png') }}" alt="SiniKos Logo" class="h-12 w-auto">
+                    </a>
                 </div>
 
                 <!-- Menu -->
                 <div class="hidden md:flex space-x-12">
                     <!-- Link Beranda -->
-                    <a href="{{ route('beranda') }}" class="text-gray-300 hover:text-white text-base font-medium transition">Beranda</a>
+                    <a href="{{ route('beranda') }}" class="flex items-center text-gray-300 hover:text-white text-base font-medium transition">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </a>
                     <!-- Link Cari Kos -->
-                    <a href="{{ route('cari_kos') }}" class="text-gray-300 hover:text-white text-base font-medium transition">Cari Kos</a>
+                    <a href="{{ route('cari_kos') }}" class="flex items-center text-gray-300 hover:text-white text-base font-medium transition">
+                        <i class="fas fa-search mr-2"></i>Cari Kos
+                    </a>
                     <!-- Link Tentang Kami -->
-                    <a href="{{ route('about') }}" class="text-gray-300 hover:text-white text-base font-medium transition">Tentang Kami</a>
+                    <a href="{{ route('about') }}" class="flex items-center text-gray-300 hover:text-white text-base font-medium transition">
+                        <i class="fas fa-info-circle mr-2"></i>Tentang Kami
+                    </a>
                 </div>
 
                 <!-- User Authentication -->
