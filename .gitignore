@@ -2,7 +2,9 @@
 .DS_Store
 .env
 .env.backup
+.env.local
 .env.production
+.env.testing
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -22,3 +24,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+TODO.md
+test_endpoint.php
+test_review_controller.php
+*.bak
+*.tmp

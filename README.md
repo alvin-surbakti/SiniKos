@@ -1,59 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SiniKos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SiniKos** adalah aplikasi web pencarian dan pengelolaan properti kos berbasis **Laravel 12** dan **Tailwind CSS v4**. Aplikasi ini menghubungkan pencari kos (**User**) dengan pemilik atau pengelola kos (**Mitra**) dalam satu platform.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Pencari Kos (User & Pengunjung)
+- **Beranda & Informasi**: Halaman utama (`/beranda`) dan halaman tentang kami (`/about`).
+- **Cari Kos (`/cari_kos`)**: Menelusuri daftar kos yang tersedia beserta filter pencarian berdasarkan nama atau lokasi (`keyword`).
+- **Detail Kos (`/kos/{id}`)**: Menampilkan informasi lengkap kos, termasuk harga, lokasi, status ketersediaan (`tersedia` / `penuh`), fasilitas (WiFi, laundry, jumlah kamar tidur & kamar mandi), distribusi rating, serta ulasan penghuni.
+- **Ulasan & Rating**: Pengguna yang sudah login dapat memberikan rating (1–5) dan komentar ulasan pada halaman detail kos.
+- **Autentikasi & Akun**: Registrasi (`/register`), login (`/login`), logout, profil pengguna (`/profile`), dashboard (`/dashboard`), serta fitur lupa & reset password dengan verifikasi kode token.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Pemilik Kos (Mitra)
+- **Portal Mitra**: Halaman registrasi (`/mitra/register`) dan login (`/mitra/login`) khusus mitra.
+- **Dashboard Mitra (`/mitra/dashboard`)**: Ringkasan statistik jumlah properti kos, total kamar tidur, dan rata-rata rating ulasan.
+- **Kelola Kos (`/mitra/kelola`)**: Operasi CRUD lengkap untuk menambah, mengubah, dan menghapus data kos (nama, lokasi, harga, gambar/foto, status, fasilitas WiFi & laundry, jumlah kamar tidur & kamar mandi).
+- **Ulasan & Profil Mitra**: Memantau ulasan pada kos yang dikelola (`/mitra/review`) dan halaman profil mitra (`/mitra/profile_mitra`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi yang Digunakan
 
-## Learning Laravel
+- **Backend**: PHP `^8.2`, Laravel Framework `^12.0`
+- **Frontend**: Blade Templates, Tailwind CSS `^4.0` (`@tailwindcss/vite`), Vite `^7.0.7`, Axios
+- **Database**: SQLite (default di `.env`, dapat diubah ke MySQL/PostgreSQL)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Instalasi & Menjalankan Proyek
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Instal dependensi PHP dan JavaScript**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Laravel Sponsors
+2. **Konfigurasi Environment (`.env`)**
+   Pastikan file `.env` sudah tersedia (salin dari `.env.example` jika belum ada) dan `APP_KEY` sudah terisi:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. **Siapkan Database & Jalankan Migrasi + Seeder**
+   Jika menggunakan SQLite (default), pastikan file `database/database.sqlite` sudah ada:
+   ```bash
+   # Windows PowerShell
+   New-Item -ItemType File -Path database/database.sqlite -Force
 
-### Premium Partners
+   # Jalankan migrasi dan seeder
+   php artisan migrate --seed
+   ```
+   *(Jika ingin menggunakan MySQL, ubah pengaturan `DB_CONNECTION=mysql` dan detail database di `.env` terlebih dahulu.)*
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4. **Jalankan Server Pengembangan**
+   ```bash
+   composer run dev
+   ```
+   Atau jalankan secara terpisah:
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
 
-## Contributing
+## Akun Demo (Seeder)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Setelah menjalankan `php artisan migrate --seed`, Anda dapat masuk menggunakan akun demo berikut:
 
-## Code of Conduct
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **User** | `user@example.com` | `user123` |
+| **Mitra** | `mitra@sinikos.com` | `mitra123` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Pengujian
 
-## Security Vulnerabilities
+Jalankan test suite dengan perintah:
+```bash
+composer run test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Lisensi
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
